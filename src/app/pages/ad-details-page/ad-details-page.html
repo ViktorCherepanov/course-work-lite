@@ -1,1 +1,80 @@
-<p>ad-details-page works!</p>
+<div class="ad-details-page-wrapper" tuiCardLarge>
+  <header tuiHeader>
+    <h2 tuiTitle>Название объявления</h2>
+    <tui-badge appearance="positive" size="xl">Тип помещения</tui-badge>
+    <tui-badge appearance="neutral" size="xl">Дата создания</tui-badge>
+  </header>
+  <div class="carousel-main-wrapper">
+    <div tuiCarouselButtons class="carousel-buttons-wrapper" (touchstart.passive.stop)="(0)">
+      <button tuiIconButton appearance="neutral" iconStart="@tui.chevron-left" type="button" (click)="navigate(-1)">
+        Previous
+      </button>
+      <tui-carousel
+        [duration]="4000"
+        [(index)]="index">
+        @for (item of items; track $index) {
+          <ng-container class="carousel-item-wrapper">
+            <div *tuiItem class="item">
+              <h2 class="title">{{ item }} img</h2>
+            </div>
+          </ng-container>
+        }
+      </tui-carousel>
+      <button tuiIconButton appearance="neutral" iconStart="@tui.chevron-right" type="button" (click)="navigate(1)">
+        Next
+      </button>
+    </div>
+    <tui-pagination
+      size="s"
+      class="pagination"
+      [length]="items.length"
+      [(index)]="index"
+    />
+  </div>
+  <div class="ad-details-cost-type-wrapper" tuiCardLarge tuiSurface="outline">
+    <span class="ad-details-cost-price">Цена: 12000</span>
+    <tui-badge appearance="accent" size="xl">Тип объявления:</tui-badge>
+  </div>
+  <section tuiCardLarge tuiSurface="floating" class="ad-details-creator-profile-wrapper">
+    <div class="creator-profile-avatar-wrapper">
+      <tui-avatar class="creator-profile-avatar-img" size="xxl" src="@tui.user"></tui-avatar>
+    </div>
+    <div class="creator-profile-info-wrapper">
+      <tui-textfield class="profile-data-fields">
+        <input [disabled]="true" tuiTextfield placeholder="Имя и фамилия автора"/>
+      </tui-textfield>
+      <tui-textfield class="profile-data-fields">
+        <input size="xs" [disabled]="true" tuiTextfield placeholder="Дата создания аккаунта"/>
+      </tui-textfield>
+    </div>
+    <div class="creator-profile-info-wrapper">
+      <tui-textfield>
+        <input class="creator-profile-phone-number" [disabled]="true" mask="+7 ### ###-##-##" tuiInputPhone
+               [(ngModel)]="value">
+      </tui-textfield>
+      <button tuiButton size="l">Показать номер телефона</button>
+    </div>
+  </section>
+  <div tuiCardLarge tuiSurface="outline">
+    <label tuiLabel>
+      <strong>Описание</strong>
+    </label>
+    <p>fadfadhsfgadhfgadsyfgadsyfgasy</p>
+  </div>
+  <div tuiAppearance="floating" tuiCardLarge>
+    <header class="map-widget-header" tuiHeader>
+      <p tuiTitle>Адрес</p>
+      <span class="map-widget-address-title" tuiSubtitle tuiAppearance="outline">Улица пушкина, дом колотушкина 8</span>
+    </header>
+    <section class="map-widget-wrapper">
+      <iframe
+        height="450"
+        loading="lazy"
+        src="https://yandex.ru/map-widget/v1/?um=constructor%3A0ff7188173ceeea1b3c1d5b2ebeaca63ceb70dc60ebc79513c51bb855356a6ac&amp;source=constructor"
+        title="map"
+        width="100%"
+        class="map"
+      ></iframe>
+    </section>
+  </div>
+</div>

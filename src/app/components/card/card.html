@@ -1,4 +1,4 @@
-<div class="card-wrapper" tuiCardLarge>
+<div class="card-wrapper" tuiCardLarge routerLink="card">
   <div class="card-image-wrapper">
     <img
       class="card-image"
@@ -29,7 +29,7 @@
     <div class="card-content-info-wrapper">
       @if (isUserProfile && isOwner) {
         <span>
-          <tui-icon icon="@tui.eye" />
+          <tui-icon icon="@tui.eye"/>
           Просмотров:
         </span>
       } @else {

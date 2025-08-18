@@ -1,0 +1,99 @@
+.ad-details-page-wrapper{
+  width: 80%;
+  max-width: 1200px;
+  margin: 10px auto;
+
+  .carousel-main-wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+
+    .carousel-buttons-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+
+      :host-context(tui-root._mobile) & {
+        margin: 0;
+
+        button {
+          display: none;
+        }
+      }
+
+      .item {
+        border: 1px solid red;
+        width: 20vw;
+        height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+
+  .ad-details-cost-type-wrapper{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+    margin: auto;
+
+    .ad-details-cost-price{
+      font-size: 20px;
+      color: black;
+      font-weight: 500;
+    }
+  }
+
+  .ad-details-creator-profile-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+
+    .creator-profile-avatar-wrapper{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 80%;
+      height: 100%;
+      margin: auto;
+
+      .creator-profile-avatar-img {
+        border-radius: 50%;
+        aspect-ratio: 1/1;
+      }
+    }
+
+    .creator-profile-info-wrapper{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .creator-profile-phone-number{
+        border: 1px dashed gray;
+      }
+    }
+  }
+
+  .map-widget-header{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .map-widget-address-title{
+      padding: 5px 20px;
+      border-radius: 15px;
+    }
+  }
+
+  .map-widget-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+

@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { TuiCardLarge } from '@taiga-ui/layout';
 import { TuiButton, TuiIcon } from '@taiga-ui/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-card',
-  imports: [TuiCardLarge, TuiButton, TuiIcon],
+  imports: [TuiCardLarge, TuiButton, TuiIcon, RouterLink],
   templateUrl: './card.html',
   styleUrl: './card.less',
 })

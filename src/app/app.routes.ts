@@ -31,6 +31,13 @@ export const routes: Routes = [
             (c) => c.CreateAdPage,
           ),
       },
+      {
+        path: 'card',
+        loadComponent: () =>
+          import('./pages/ad-details-page/ad-details-page').then(
+            (c) => c.AdDetailsPage,
+          ),
+      },
     ],
   },
 
