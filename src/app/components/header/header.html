@@ -1,0 +1,30 @@
+<header tuiNavigationHeader>
+  <nav class="nav-wrapper" tuiNavigationNav>
+    <span class="nav-logo" tuiNavigationLogo routerLink="">
+      <tui-icon icon="@tui.home" />
+      <span tuiFade>Commerce places</span>
+      <tui-badge [style.background]="'var(--tui-chart-categorical-01)'"
+        >lite</tui-badge
+      >
+    </span>
+    <!--    <div>-->
+    <!--      <button tuiButton routerLink="auth">LogIn</button>-->
+    <!--    </div>-->
+
+    <div class="nav-buttons-wrapper">
+      <button
+        size="s"
+        tuiButton
+        routerLink="create-new-ad"
+        appearance="primary"
+      >
+        <tui-icon icon="@tui.square-plus" />
+        Создать объявление
+      </button>
+      <button tuiButton routerLink="my-profile">
+        <tui-icon icon="@tui.user"> </tui-icon>
+        Мой профиль
+      </button>
+    </div>
+  </nav>
+</header>

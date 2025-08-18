@@ -1,0 +1,70 @@
+<div class="profile-block-wrapper" tuiAppearance="floating" tuiCardLarge>
+  <header tuiHeader>
+    <h2>Ваш профиль</h2>
+  </header>
+  <section class="profile-section">
+    <div class="avatar-wrapper">
+      <tui-avatar class="avatar-img" size="xxl" src="@tui.user"></tui-avatar>
+    </div>
+    <div class="profile-user-data-wrapper">
+      <tui-textfield class="profile-data-fields">
+        <input [disabled]="true" tuiTextfield placeholder="full name" />
+      </tui-textfield>
+      <tui-textfield class="profile-data-fields">
+        <input [disabled]="true" tuiTextfield placeholder="phone number" />
+      </tui-textfield>
+      <tui-textfield class="profile-data-fields">
+        <input [disabled]="true" tuiTextfield placeholder="email" />
+      </tui-textfield>
+      <div class="show-password-wrapper">
+        <tui-textfield class="profile-data-fields">
+          <input
+            [disabled]="true"
+            tuiTextfield
+            placeholder="password"
+            type="password"
+          />
+          <tui-icon tuiPassword />
+        </tui-textfield>
+      </div>
+    </div>
+    <div class="profile-suer-option-info-wrapper">
+      <tui-icon
+        size="m"
+        icon="@tui.info"
+        tuiTooltip="Данные в профиле предоставлены для ознакомления. Вы не сможете их изменить"
+      />
+      <span class="profile-create-date">Профиль создан: 21.07.2025</span>
+    </div>
+  </section>
+  <div>
+    <header tuiHeader>
+      <div class="cards-section-header-wrapper">
+        <h2>Количество созданных объявлений: cardCount</h2>
+        <button
+          size="m"
+          tuiButton
+          routerLink="/create-new-ad"
+          appearance="primary"
+        >
+          <tui-icon icon="@tui.square-plus" />
+          Создать объявление
+        </button>
+      </div>
+    </header>
+    <div>
+      <app-card
+        [imageUrl]="'/img/sample-image1.jpeg'"
+        [price]="12000"
+        [title]="'Card title example'"
+        [description]="'Card description example...'"
+        [views]="1234"
+        [address]="'Some address'"
+        [creationDate]="'18 августа 2025'"
+        [userName]="'User name'"
+        [isUserProfile]="true"
+        [isOwner]="true"
+      ></app-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="form-wrapper">
+  <form tuiCardLarge tuiForm="m">
+    <header tuiHeader>
+      <h2 tuiTitle>Создание объявления</h2>
+      <span tuiSubtitle
+        >Заполните все поля и ваше объявление появится в ленте</span
+      >
+    </header>
+    <tui-textfield>
+      <label tuiLabel>Название объявления</label>
+      <input tuiTextfield placeholder="Name" />
+    </tui-textfield>
+    <h3 tuiTitle>Выберите тип объявления</h3>
+    <form tuiGroup [collapsed]="true">
+      <label tuiBlock>
+        <input tuiRadio type="radio" value="oranges" />
+        Сдать в аренду
+      </label>
+      <label tuiBlock>
+        <input tuiRadio type="radio" value="apples" />
+        Продать
+      </label>
+    </form>
+    <tui-textfield tuiChevron>
+      <input tuiComboBox [(ngModel)]="value" name="combo" />
+
+      <tui-data-list-wrapper
+        *tuiTextfieldDropdown
+        new
+        [items]="items | tuiFilterByInput"
+      />
+    </tui-textfield>
+    <tui-textfield>
+      <label tuiLabel>Стоимость</label>
+      <!--      <input tuiInputNumber>-->
+    </tui-textfield>
+    <tui-textfield [style.margin-block-end.rem]="1">
+      <label tuiLabel>Введите описание</label>
+      <textarea
+        placeholder="Placeholder"
+        tuiTextarea
+        [limit]="100"
+        [max]="6"
+        [min]="3"
+      ></textarea>
+    </tui-textfield>
+    <!--    <label tuiInputFiles>-->
+    <!--      <input-->
+    <!--        accept="image/*"-->
+    <!--        tuiInputFiles-->
+    <!--        [multiple]="true"-->
+    <!--      />-->
+    <!--    </label>-->
+    <tui-textfield [tuiTextfieldCleaner]="false">
+      <label tuiLabel>Введите адрес</label>
+
+      <input #input placeholder="3,14" tuiTextfield />
+      <!--        [maskito]="options"-->
+      <!--        [(ngModel)]="value"-->
+
+      <!--      <button-->
+      <!--        *ngIf="value"-->
+      <!--        iconStart="@tui.x"-->
+      <!--        tabindex="-1"-->
+      <!--        tuiIconButton-->
+      <!--        type="button"-->
+      <!--        (click)="clear()"-->
+      <!--        (pointerdown.zoneless.prevent)="input.focus()"-->
+      <!--      >-->
+      <!--        Clear-->
+      <!--      </button>-->
+    </tui-textfield>
+    <div tuiAppearance="floating" tuiCardLarge>
+      <header tuiHeader>
+        <h1 tuiTitle>
+          Title
+          <span tuiSubtitle>Subtitle</span>
+        </h1>
+      </header>
+
+      <section>
+        <iframe
+          height="450"
+          loading="lazy"
+          src="https://yandex.ru/map-widget/v1/?um=constructor%3A0ff7188173ceeea1b3c1d5b2ebeaca63ceb70dc60ebc79513c51bb855356a6ac&amp;source=constructor"
+          title="map"
+          width="100%"
+          class="map"
+        ></iframe>
+      </section>
+    </div>
+
+    <button class="form-submit-btn" tuiButton appearance="accent">
+      <tui-icon icon="@tui.plus" />
+      Создать объявление
+    </button>
+  </form>
+</div>
