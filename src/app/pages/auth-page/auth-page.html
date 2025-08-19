@@ -1,1 +1,9 @@
-<app-login-form></app-login-form>
+<div class="auth-align-wrapper">
+  <section class="auth-form-section">
+    @if (currentTab === 'login') {
+      <app-auth-form (switchTab)="switchTo('register')"></app-auth-form>
+    } @else {
+      <app-registration-form (switchTab)="switchTo('login')"></app-registration-form>
+    }
+  </section>
+</div>

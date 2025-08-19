@@ -1,0 +1,46 @@
+  <div>
+    <form tuiForm="m" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <h2 tuiTitle>Регистрация</h2>
+      <span class="auth-subtitle" tuiSubtitle
+      >Создайте свой аккаунт чтобы получить доступ ко всем функциям</span
+      >
+      <tui-textfield>
+        <label tuiLabel>Имя и фамилия</label>
+        <input formControlName="fullName" tuiTextfield/>
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel>Номер телефона</label>
+        <input formControlName="phone" tuiInputPhone mask="+7 ### ###-##-##"/>
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel>email</label>
+        <input formControlName="email" tuiTextfield/>
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel>Придумайте пароль</label>
+        <input formControlName="password" tuiTextfield type="password"/>
+      </tui-textfield>
+      <tui-textfield>
+        <label tuiLabel>Введите пароль еще раз</label>
+        <input formControlName="confirmPassword" tuiTextfield type="password"/>
+      </tui-textfield>
+      <footer class="auth-form-footer">
+        <div class="footer-main-btn-wrapper">
+          <button
+            appearance="outline"
+            size="l"
+            tuiButton
+            type="button"
+            class="submit-btn"
+            (click)="onSwitch()"
+          >
+            Есть аккаунт?
+          </button>
+          <button class="submit-btn" tuiButton size="l" type="submit" [disabled]="registerForm.invalid || passwordMismatch">
+            Зарегистрироваться
+          </button>
+        </div>
+        <a tuiLink routerLink="">На главную</a>
+      </footer>
+    </form>
+  </div>

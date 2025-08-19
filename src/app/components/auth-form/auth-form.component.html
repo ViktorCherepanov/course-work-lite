@@ -1,0 +1,30 @@
+<div>
+  <form tuiForm="m" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h2 tuiTitle>Авторизация</h2>
+    <span class="auth-subtitle" tuiSubtitle>Войдите в свой аккаунт чтобы получить доступ ко всем функциям</span>
+    <tui-textfield>
+      <label tuiLabel>email</label>
+      <input tuiTextfield formControlName="email" type="email">
+    </tui-textfield>
+    <tui-textfield>
+      <label tuiLabel>Пароль</label>
+      <input tuiTextfield formControlName="password" type="password">
+    </tui-textfield>
+    <footer class="auth-form-footer">
+      <div class="footer-main-btn-wrapper">
+        <button
+          appearance="outline"
+          size="l"
+          tuiButton
+          type="button"
+          class="submit-btn"
+          (click)="onSwitch()"
+        >
+          Нет аккаунта?
+        </button>
+        <button class="submit-btn" tuiButton size="l" type="submit">Войти</button>
+      </div>
+      <a tuiLink routerLink="">На главную</a>
+    </footer>
+  </form>
+</div>

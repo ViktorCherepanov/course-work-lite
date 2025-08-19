@@ -1,3 +1,5 @@
+@let profile = userProfileData$ | async;
+
 <div class="profile-block-wrapper" tuiAppearance="floating" tuiCardLarge>
   <header tuiHeader>
     <h2>Ваш профиль</h2>
@@ -8,13 +10,13 @@
     </div>
     <div class="profile-user-data-wrapper">
       <tui-textfield class="profile-data-fields">
-        <input [disabled]="true" tuiTextfield placeholder="full name" />
+        <input [disabled]="true" tuiTextfield [value]="profile?.fullName"/>
       </tui-textfield>
       <tui-textfield class="profile-data-fields">
-        <input [disabled]="true" tuiTextfield placeholder="phone number" />
+        <input [disabled]="true" tuiTextfield [value]="profile?.phoneNumber"/>
       </tui-textfield>
       <tui-textfield class="profile-data-fields">
-        <input [disabled]="true" tuiTextfield placeholder="email" />
+        <input [disabled]="true" tuiTextfield [value]="profile?.email"/>
       </tui-textfield>
       <div class="show-password-wrapper">
         <tui-textfield class="profile-data-fields">
@@ -24,7 +26,7 @@
             placeholder="password"
             type="password"
           />
-          <tui-icon tuiPassword />
+          <tui-icon tuiPassword/>
         </tui-textfield>
       </div>
     </div>
@@ -34,37 +36,44 @@
         icon="@tui.info"
         tuiTooltip="Данные в профиле предоставлены для ознакомления. Вы не сможете их изменить"
       />
-      <span class="profile-create-date">Профиль создан: 21.07.2025</span>
+      <span class="profile-create-date">Профиль создан: {{ profile?.createDate | date:'dd.MM.yyyy' }}</span>
     </div>
   </section>
   <div>
     <header tuiHeader>
       <div class="cards-section-header-wrapper">
-        <h2>Количество созданных объявлений: cardCount</h2>
+        <h2>Количество созданных объявлений: {{ (cards$ | async)?.length }}</h2>
         <button
           size="m"
           tuiButton
           routerLink="/create-new-ad"
           appearance="primary"
         >
-          <tui-icon icon="@tui.square-plus" />
+          <tui-icon icon="@tui.square-plus"/>
           Создать объявление
         </button>
       </div>
     </header>
     <div>
-      <app-card
-        [imageUrl]="'/img/sample-image1.jpeg'"
-        [price]="12000"
-        [title]="'Card title example'"
-        [description]="'Card description example...'"
-        [views]="1234"
-        [address]="'Some address'"
-        [creationDate]="'18 августа 2025'"
-        [userName]="'User name'"
-        [isUserProfile]="true"
-        [isOwner]="true"
-      ></app-card>
+      @for (card of (cards$ | async) ?? []; track $index) {
+        <app-card
+          [title]="card.title"
+          [cost]="card.cost"
+          [description]="card.description"
+          [views]="card.views"
+          [address]="card.address"
+          [createDate]="card.createDate"
+          [fullNameCreator]="card.fullNameCreator"
+          [phoneNumber]="card.phoneNumber"
+          [placementType]="card.placementType"
+          [adType]="card.adType"
+          [id]="card.id"
+          [isUserProfile]="card.isUserProfile"
+          [isOwner]="card.isOwner"
+          (delete)="deleteCard($event)"
+          (edit)="editCard($event)"
+        ></app-card>
+      }
     </div>
   </div>
 </div>

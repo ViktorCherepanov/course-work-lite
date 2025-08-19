@@ -1,50 +1,52 @@
-<div class="card-wrapper" tuiCardLarge routerLink="card">
-  <div class="card-image-wrapper">
+<div class="card-wrapper" tuiCardLarge>
+  <div class="card-image-wrapper" routerLink="">
     <img
       class="card-image"
       src="/img/sample-image1.jpeg"
       alt="Фото объявления"
     />
-    <span class="card-cost-price">12000 руб.</span>
+    <span class="card-cost-price">{{ cost }}</span>
   </div>
   <div class="card-content-wrapper">
     @if (isUserProfile && isOwner) {
       <div class="card-extends-rule-btn-wrapper">
-        <span>Date of create:</span>
+        <span>Date of create: {{ createDate | date: 'dd MMM yyyy' }}</span>
         <button
+          class="delete-btn"
           tuiButton
           appearance="accent"
           size="m"
           iconStart="@tui.circle-x"
+          (click)="onDelete()"
         >
           Удалить
         </button>
       </div>
     }
-    <h3>Card tffdsafadsfasfasdfadsfdsafasdfadsfasdfasfadfafadsfaitle</h3>
+    <h3>{{ title }}</h3>
     <p class="card-content-desc">
-      Card
-      descriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescriptiondescription
+      {{ description }}
     </p>
     <div class="card-content-info-wrapper">
       @if (isUserProfile && isOwner) {
         <span>
           <tui-icon icon="@tui.eye"/>
-          Просмотров:
+          Просмотров: {{ views }}
         </span>
       } @else {
         <span>
           <tui-icon icon="@tui.circle-user-round"> </tui-icon>
-          User name
+          {{ fullNameCreator }}
         </span>
       }
-      <span> <tui-icon icon="@tui.map-pin"> </tui-icon>Address </span>
+      <span> <tui-icon icon="@tui.map-pin"> </tui-icon>
+        {{ address }} </span>
     </div>
     @if (!(isUserProfile && isOwner)) {
       <button tuiButton>Показать номер телефона</button>
     }
     @if (isUserProfile && isOwner) {
-      <button tuiButton appearance="secondary" size="l">Редактировать</button>
+      <button tuiButton appearance="secondary" size="l" (click)="onEdit()">Редактировать</button>
     }
   </div>
 </div>

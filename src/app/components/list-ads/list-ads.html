@@ -1,2 +1,15 @@
-<app-card></app-card>
-<app-card></app-card>
+@let data = combined$ | async;
+
+@for (card of (cards$ | async) ?? []; track $index) {
+  <app-card
+    [cost]="card.cost"
+    [title]="card.title"
+    [description]="card.description"
+    [views]="card.views ?? 0"
+    [address]="card.address"
+    [createDate]="card.createDate"
+    [fullNameCreator]="card.fullNameCreator"
+    [isUserProfile]="data?.isUserProfile"
+    [isOwner]="card.creatorId === data?.currentUserId"
+  ></app-card>
+}
